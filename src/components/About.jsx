@@ -11,7 +11,7 @@ const aboutDetails = [
   {
     icon: "📊",
     label: "CGPA",
-    value: "7.67 / 10",
+    value: "7.9 / 10",
   },
   {
     icon: "💻",
@@ -22,24 +22,6 @@ const aboutDetails = [
     icon: "🚀",
     label: "MINDSET",
     value: "Learn • Build • Improve",
-  },
-];
-
-const achievements = [
-  {
-    number: "01",
-    title: "Hackathon Achievement",
-    description: "Secured a place among the Top 40 teams nationwide.",
-  },
-  {
-    number: "02",
-    title: "Blind Coding Champion",
-    description: "State-level Blind Coding Competition Runner-up.",
-  },
-  {
-    number: "03",
-    title: "Best Student Award",
-    description: "Recognized at the .NET MAUI workshop.",
   },
 ];
 
@@ -135,28 +117,7 @@ function About() {
                   {"};"}
                 </p>
 
-                <div className="about-divider"></div>
-
-                <p className="about-description">
-                  I'm a final-year Computer Engineering student
-                  who enjoys turning ideas into practical
-                  applications. I love exploring technologies,
-                  developing web applications and solving
-                  programming challenges.
-                </p>
-
-                <p className="about-description">
-                  My journey includes working with the MERN
-                  stack, Java and Python, while continuously
-                  exploring cloud computing and DevOps.
-                  I believe in learning by building real-world
-                  projects and improving with every experience.
-                </p>
-
-                <div className="about-terminal-bottom">
-                  <span>yogyashri@portfolio:~$</span>
-                  <span className="about-blink">▋</span>
-                </div>
+                
 
               </div>
             </div>
@@ -191,27 +152,6 @@ function About() {
               ))}
             </div>
 
-            {/* ACHIEVEMENTS */}
-            <div className="achievements-box">
-
-              <div className="achievements-heading">
-                <span>~/</span> achievements
-              </div>
-
-              {achievements.map((item) => (
-                <div className="achievement-item" key={item.number}>
-                  <span className="achievement-number">
-                    {item.number}
-                  </span>
-
-                  <div>
-                    <h4>{item.title}</h4>
-                    <p>{item.description}</p>
-                  </div>
-                </div>
-              ))}
-
-            </div>
 
           </div>
         </div>
@@ -230,7 +170,7 @@ function About() {
               <h3>B.Tech Computer Engineering</h3>
               <p>SVKM's Institute of Technology, Dhule</p>
               <span className="journey-meta">
-                CGPA: 7.67
+                CGPA: 7.87
               </span>
             </div>
 
