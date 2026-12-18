@@ -1,0 +1,211 @@
+/* =================================
+   LEFT SIDEBAR NAVIGATION
+   (desktop/tablet: vertical rail, mobile: bottom bar)
+================================= */
+
+:root {
+  --sidebar-w: 84px;
+  --bottom-bar-h: 64px;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(14px, 3vh, 28px) 0;
+  background: rgba(13, 13, 13, 0.92);
+  backdrop-filter: blur(14px);
+  border-right: 1px solid rgba(255, 138, 36, 0.14);
+  animation: sidebarIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sidebar-logo {
+  font-family: var(--font-terminal);
+  font-weight: 700;
+  font-size: 14px;
+  color: #fff;
+  letter-spacing: 0.5px;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-logo span {
+  color: var(--orange);
+  font-size: 18px;
+}
+
+.sidebar-logo:hover {
+  transform: scale(1.08);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 2.2vh, 18px);
+}
+
+.sidebar-item {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  color: #8a8a8a;
+  transition: color 0.3s ease, background 0.3s ease,
+    border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  animation: itemIn 0.5s ease both;
+  animation-delay: calc(0.25s + var(--i) * 0.08s);
+}
+
+.sidebar-icon {
+  font-size: 21px;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-item:hover {
+  color: var(--orange);
+  background: rgba(255, 138, 36, 0.08);
+  border-color: rgba(255, 138, 36, 0.25);
+  transform: translateX(3px);
+}
+
+.sidebar-item:hover .sidebar-icon {
+  transform: scale(1.12);
+}
+
+.sidebar-item.active {
+  color: #0d0d0d;
+  background: var(--orange);
+  border-color: var(--orange);
+  box-shadow: 0 0 22px rgba(255, 138, 36, 0.4);
+}
+
+.sidebar-item:focus-visible {
+  outline: 2px solid var(--orange-light);
+  outline-offset: 3px;
+}
+
+/* Tooltip label */
+.sidebar-tooltip {
+  position: absolute;
+  left: calc(100% + 14px);
+  top: 50%;
+  transform: translate(-6px, -50%);
+  padding: 7px 11px;
+  border-radius: 7px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: #ddd;
+  font-family: var(--font-terminal);
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.tooltip-prefix {
+  color: var(--orange);
+  margin-right: 3px;
+}
+
+.sidebar-item:hover .sidebar-tooltip,
+.sidebar-item:focus-visible .sidebar-tooltip {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.sidebar-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5bce8b;
+  box-shadow: 0 0 10px #5bce8b;
+  animation: statusPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes sidebarIn {
+  from { opacity: 0; transform: translateX(-100%); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes itemIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* Shift page content to the right of the rail */
+/* body is a centering flex container (index.css), so pin #root to the top-left */
+#root {
+  flex: 1;
+  min-width: 0;
+  align-self: flex-start;
+}
+
+main {
+  margin-left: var(--sidebar-w);
+}
+
+/* Slimmer rail on small tablets */
+@media (max-width: 900px) {
+  :root { --sidebar-w: 68px; }
+  .sidebar-item { width: 44px; height: 44px; }
+  .sidebar-tooltip { display: none; }
+}
+
+/* Phones: bottom bar */
+@media (max-width: 640px) {
+  :root { --sidebar-w: 0px; }
+
+  .sidebar {
+    top: auto;
+    width: 100%;
+    height: var(--bottom-bar-h);
+    flex-direction: row;
+    justify-content: center;
+    padding: 0 12px;
+    border-right: none;
+    border-top: 1px solid rgba(255, 138, 36, 0.18);
+    animation-name: barIn;
+  }
+
+  .sidebar-logo,
+  .sidebar-status { display: none; }
+
+  .sidebar-nav {
+    flex-direction: row;
+    justify-content: space-around;
+    width: 100%;
+    max-width: 380px;
+    gap: 4px;
+  }
+
+  .sidebar-item:hover { transform: translateY(-2px); }
+
+  @keyframes barIn {
+    from { opacity: 0; transform: translateY(100%); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar, .sidebar-item, .sidebar-status { animation: none; }
+}
