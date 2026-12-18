@@ -2,7 +2,8 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import BootScreen from "./components/BootScreen";
 import Sidebar from "./components/Sidebar";
 import Hero from "./components/Hero";
-import About from "./components/About";
+import AboutMe from "./components/AboutMe";
+// import About from "./components/About";
 import Skills from "./components/Skills";
 import Github from "./components/Github";
 import Projects from "./components/Projects";
@@ -12,7 +13,6 @@ import Certifications from "./components/Certifications";
 // Where each sidebar item scrolls to once the rest of the portfolio is shown.
 // "Education" lives inside the About section (the education journey block).
 const SECTION_SELECTORS = {
-  about: "#about",
   education: "#about .about-journey",
   skills: "#skills",
   projects: "#projects",
@@ -22,7 +22,7 @@ function App() {
   const [booted, setBooted] = useState(
     sessionStorage.getItem("portfolioBooted") === "true"
   );
-  // "home" = full-screen landing page only, "rest" = the existing sections
+  // "home" = landing page, "about" = About Me page, "rest" = the other existing sections
   const [view, setView] = useState("home");
   const [active, setActive] = useState("home");
   const pendingTarget = useRef(null);
@@ -41,9 +41,9 @@ function App() {
   const handleNavigate = useCallback(
     (id) => {
       setActive(id);
-      if (id === "home") {
+      if (id === "home" || id === "about") {
         pendingTarget.current = null;
-        setView("home");
+        setView(id);
         window.scrollTo({ top: 0, behavior: "instant" });
         return;
       }
@@ -90,6 +90,8 @@ function App() {
       <main>
         {view === "home" ? (
           <Hero onNavigate={handleNavigate} />
+        ) : view === "about" ? (
+          <AboutMe />
         ) : (
           <>
             <About />
