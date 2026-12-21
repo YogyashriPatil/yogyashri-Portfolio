@@ -3,26 +3,26 @@ import BootScreen from "./components/BootScreen";
 import Sidebar from "./components/Sidebar";
 import Hero from "./components/Hero";
 import AboutMe from "./components/AboutMe";
-// import About from "./components/About";
+import EducationPage from "./components/EducationPage";
+import ExperiencePage from "./components/ExperiencePage";
+import ProjectsPage from "./components/ProjectsPage";
 import Skills from "./components/Skills";
 import Github from "./components/Github";
-import Projects from "./components/Projects";
-import Experience from "./components/Experience";
 import Certifications from "./components/Certifications";
 
-// Where each sidebar item scrolls to once the rest of the portfolio is shown.
-// "Education" lives inside the About section (the education journey block).
+// Sections that live on the long "rest" page and are scrolled to.
 const SECTION_SELECTORS = {
-  education: "#about .about-journey",
   skills: "#skills",
-  projects: "#projects",
 };
+
+// Sidebar items that open as their own page.
+const PAGES = ["home", "about", "education", "experience", "projects"];
 
 function App() {
   const [booted, setBooted] = useState(
     sessionStorage.getItem("portfolioBooted") === "true"
   );
-  // "home" = landing page, "about" = About Me page, "rest" = the other existing sections
+  // "home" | "about" | "education" | "experience" | "projects" = own pages, "rest" = other sections
   const [view, setView] = useState("home");
   const [active, setActive] = useState("home");
   const pendingTarget = useRef(null);
@@ -41,7 +41,7 @@ function App() {
   const handleNavigate = useCallback(
     (id) => {
       setActive(id);
-      if (id === "home" || id === "about") {
+      if (PAGES.includes(id)) {
         pendingTarget.current = null;
         setView(id);
         window.scrollTo({ top: 0, behavior: "instant" });
@@ -92,13 +92,16 @@ function App() {
           <Hero onNavigate={handleNavigate} />
         ) : view === "about" ? (
           <AboutMe />
+        ) : view === "education" ? (
+          <EducationPage />
+        ) : view === "experience" ? (
+          <ExperiencePage />
+        ) : view === "projects" ? (
+          <ProjectsPage />
         ) : (
           <>
-            <About />
             <Skills />
-            <Experience />
             <Certifications />
-            <Projects />
             <Github />
             <div className="container" style={{ paddingTop: "100px" }}>
               <h1 className="section-heading">
