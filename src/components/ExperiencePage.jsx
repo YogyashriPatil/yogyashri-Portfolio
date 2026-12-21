@@ -1,8 +1,10 @@
 import React from "react";
-import { FaBriefcase, FaRocket } from "react-icons/fa";
+import { FaBriefcase, FaRocket, FaLaptopCode, FaFlagCheckered } from "react-icons/fa";
 import useReveal from "../hooks/useReveal";
 import "../styles/Pages.css";
 
+/* Roadmap order: first step -> current step (last item = where I am now).
+   Reorder the items if the timeline should be different. */
 const experience = [
   {
     icon: FaBriefcase,
@@ -27,6 +29,18 @@ const experience = [
     ],
     stack: ["AI/ML", "Web Development"],
   },
+  {
+    icon: FaLaptopCode,
+    role: "Software Developer Intern",
+    company: "Nationin",
+    type: "Internship",
+    current: true,
+    points: [
+      "Currently working as a Software Developer Intern.",
+      "Building real-world software alongside the development team.",
+    ],
+    stack: ["Software Development"],
+  },
 ];
 
 function ExperiencePage() {
@@ -43,18 +57,30 @@ function ExperiencePage() {
           <h1 className="pg-heading reveal">
             My <span>Experience</span>
           </h1>
-          <p className="pg-sub reveal">Where I have worked, built and learned on the job.</p>
+          <p className="pg-sub reveal">The roadmap so far – one stop at a time.</p>
         </header>
 
-        <div className="xp-list">
+        <ol className="rm">
+          <li className="rm-start reveal">
+            <span className="rm-start-dot" />
+            <span className="rm-start-label">START</span>
+          </li>
+
           {experience.map((e, i) => (
-            <article className="xp-card reveal" style={{ "--d": `${i * 0.1}s` }} key={e.role}>
-              <div className="xp-side">
-                <span className="xp-icon">{React.createElement(e.icon)}</span>
-                <span className="xp-index">0{i + 1}</span>
+            <li
+              className={`rm-step ${e.current ? "current" : ""} reveal`}
+              style={{ "--d": `${i * 0.1}s` }}
+              key={e.role}
+            >
+              <div className="rm-station">
+                <span className="rm-num">{String(i + 1).padStart(2, "0")}</span>
+                <span className="rm-node">{React.createElement(e.icon)}</span>
               </div>
-              <div className="xp-body">
-                <span className="pg-tag">{e.type}</span>
+              <article className="rm-card">
+                <div className="rm-badges">
+                  <span className="pg-tag">{e.type}</span>
+                  {e.current && <span className="rm-now">● YOU ARE HERE</span>}
+                </div>
                 <h3>{e.role}</h3>
                 <p className="pg-place">{e.company}</p>
                 <ul>
@@ -67,10 +93,17 @@ function ExperiencePage() {
                     <span key={s}>{s}</span>
                   ))}
                 </div>
-              </div>
-            </article>
+              </article>
+            </li>
           ))}
-        </div>
+
+          <li className="rm-end reveal">
+            <span className="rm-end-icon">
+              <FaFlagCheckered />
+            </span>
+            <span className="rm-start-label">NEXT: THE JOURNEY CONTINUES</span>
+          </li>
+        </ol>
       </div>
     </section>
   );
