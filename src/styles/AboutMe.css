@@ -270,105 +270,6 @@
   font-size: 10px;
 }
 
-/* ---------- TIMELINES ---------- */
-
-.am-timelines {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(24px, 4vw, 56px);
-}
-
-.am-group-label {
-  margin-bottom: 20px;
-  font-family: var(--font-terminal);
-  font-size: 12px;
-  color: #aaa;
-}
-.am-group-label span { color: var(--orange); margin-right: 4px; }
-
-.am-timeline {
-  list-style: none;
-  position: relative;
-  padding-left: 30px;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-.am-timeline::before {
-  content: "";
-  position: absolute;
-  left: 15px;
-  top: 8px;
-  bottom: 8px;
-  width: 2px;
-  background: linear-gradient(to bottom, var(--orange), #ff8a2410);
-}
-
-.am-timeline-item { position: relative; }
-
-.am-timeline-dot {
-  position: absolute;
-  left: -30px;
-  top: 14px;
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: #0d0d0d;
-  border: 2px solid var(--orange);
-  color: var(--orange);
-  font-size: 13px;
-  box-shadow: 0 0 14px #ff8a2440;
-  z-index: 1;
-}
-
-.am-timeline-card {
-  margin-left: 18px;
-  padding: 18px 20px;
-  border-radius: 16px;
-  background: #191919;
-  border: 1px solid #292929;
-  transition: transform 0.35s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-.am-timeline-item:hover .am-timeline-card {
-  transform: translateX(4px);
-  border-color: #ff8a2466;
-  box-shadow: 0 12px 30px #0008, 0 0 24px #ff8a2415;
-}
-
-.am-timeline-card h4 {
-  color: #fff;
-  font-size: 15.5px;
-  line-height: 1.4;
-}
-.am-place {
-  margin-top: 4px;
-  color: var(--orange-light);
-  font-size: 13px;
-}
-.am-timeline-card ul {
-  margin-top: 12px;
-  padding-left: 18px;
-  color: #a3a3a3;
-  font-size: 13.5px;
-  line-height: 1.7;
-}
-.am-timeline-card li::marker { color: var(--orange); }
-
-.am-tag {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid #ff8a2433;
-  background: #ff8a2410;
-  color: #ffad5c;
-  font-family: var(--font-terminal);
-  font-size: 10px;
-}
-
 /* ---------- ACHIEVEMENTS ---------- */
 
 .am-achievements {
@@ -482,10 +383,6 @@
 
 /* ---------- RESPONSIVE ---------- */
 
-@media (max-width: 1100px) {
-  .am-timelines { grid-template-columns: 1fr; }
-}
-
 @media (max-width: 900px) {
   .am-top { grid-template-columns: minmax(0, 1fr); }
   .am-profile { position: static; }
@@ -500,7 +397,6 @@
   .am-interests,
   .am-achievements { grid-template-columns: minmax(0, 1fr); }
   .am-command { font-size: 10.5px; max-width: 100%; overflow-wrap: anywhere; }
-  .am-timeline-card { padding: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

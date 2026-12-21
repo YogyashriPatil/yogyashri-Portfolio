@@ -1,11 +1,12 @@
 import React from "react";
-import { FiHome, FiUser, FiBookOpen, FiCpu, FiFolder } from "react-icons/fi";
+import { FiHome, FiUser, FiBookOpen, FiBriefcase, FiCpu, FiFolder } from "react-icons/fi";
 import "../styles/Sidebar.css";
 
 const sidebarItems = [
   { id: "home", label: "Home", icon: FiHome },
   { id: "about", label: "About", icon: FiUser },
   { id: "education", label: "Education", icon: FiBookOpen },
+  { id: "experience", label: "Experience", icon: FiBriefcase },
   { id: "skills", label: "Skills", icon: FiCpu },
   { id: "projects", label: "Projects", icon: FiFolder },
 ];

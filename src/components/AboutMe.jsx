@@ -8,10 +8,6 @@ import {
   FaBrain,
   FaCloud,
   FaProjectDiagram,
-  FaGraduationCap,
-  FaLaptopCode,
-  FaBriefcase,
-  FaRocket,
   FaTrophy,
   FaMedal,
   FaAward,
@@ -27,43 +23,6 @@ const interests = [
   { icon: FaBrain, title: "AI & Machine Learning", note: "Learning by building" },
   { icon: FaCloud, title: "Cloud Computing & DevOps", note: "Deploy & operate" },
   { icon: FaProjectDiagram, title: "Data Structures & Problem Solving", note: "Think before coding" },
-];
-
-const education = [
-  {
-    icon: FaGraduationCap,
-    title: "B.Tech in Computer Engineering",
-    place: "SVKM's Institute of Technology, Dhule",
-    tag: "CURRENT",
-  },
-  {
-    icon: FaLaptopCode,
-    title: "Diploma in Computer Engineering",
-    place: "Nikam Institute of Technology, Gondur",
-    tag: "COMPLETED",
-  },
-];
-
-const experience = [
-  {
-    icon: FaBriefcase,
-    title: "Full Stack Developer Intern",
-    place: "Arcelor Pvt. Ltd., Nashik",
-    points: [
-      "Worked on web development and frontend-related tasks.",
-      "Gained practical experience in application development.",
-      "Received the Excellent Intern Award.",
-    ],
-  },
-  {
-    icon: FaRocket,
-    title: "AI/ML and Web Development Virtual Internship",
-    place: "Infosys Springboard",
-    points: [
-      "Worked on the RideWise project.",
-      "Explored AI/ML and web development concepts.",
-    ],
-  },
 ];
 
 const achievements = [
@@ -97,31 +56,6 @@ function useReveal() {
     return () => io.disconnect();
   }, []);
   return ref;
-}
-
-function TimelineGroup({ label, command, items, renderBody }) {
-  return (
-    <div className="am-timeline-group reveal">
-      <div className="am-group-label">
-        <span>$</span> {command}
-        <em>{label}</em>
-      </div>
-      <ol className="am-timeline">
-        {items.map((item, i) => (
-          <li className="am-timeline-item reveal" style={{ "--d": `${i * 0.1}s` }} key={item.title}>
-            <span className="am-timeline-dot">
-              {React.createElement(item.icon)}
-            </span>
-            <div className="am-timeline-card">
-              <h4>{item.title}</h4>
-              <p className="am-place">{item.place}</p>
-              {renderBody(item)}
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
 }
 
 function AboutMe() {
@@ -196,33 +130,6 @@ function AboutMe() {
                 </div>
               ))}
             </div>
-          </div>
-        </div>
-
-        {/* ===== EDUCATION & EXPERIENCE ===== */}
-        <div className="am-block">
-          <h3 className="am-subheading reveal">
-            <span>~/</span>Education &amp; Experience
-          </h3>
-          <div className="am-timelines">
-            <TimelineGroup
-              command="cat education.log"
-              label=""
-              items={education}
-              renderBody={(item) => <span className="am-tag">{item.tag}</span>}
-            />
-            <TimelineGroup
-              command="cat experience.log"
-              label=""
-              items={experience}
-              renderBody={(item) => (
-                <ul>
-                  {item.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-              )}
-            />
           </div>
         </div>
 
