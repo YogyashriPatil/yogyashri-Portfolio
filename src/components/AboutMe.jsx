@@ -8,11 +8,6 @@ import {
   FaBrain,
   FaCloud,
   FaProjectDiagram,
-  FaTrophy,
-  FaMedal,
-  FaAward,
-  FaCertificate,
-  FaQuoteLeft,
 } from "react-icons/fa";
 import "../styles/AboutMe.css";
 import profileImage from "../assets/profile.jpg";
@@ -23,14 +18,6 @@ const interests = [
   { icon: FaBrain, title: "AI & Machine Learning", note: "Learning by building" },
   { icon: FaCloud, title: "Cloud Computing & DevOps", note: "Deploy & operate" },
   { icon: FaProjectDiagram, title: "Data Structures & Problem Solving", note: "Think before coding" },
-];
-
-const achievements = [
-  { icon: FaTrophy, title: "State-Level Blind Coding Champion" },
-  { icon: FaMedal, title: "National Hackathon – Top 40 Team" },
-  { icon: FaAward, title: "Excellent Intern Award", sub: "Arcelor Pvt. Ltd." },
-  { icon: FaAward, title: "Best Student Award", sub: ".NET MAUI Program" },
-  { icon: FaCertificate, title: "NPTEL Introduction to Machine Learning", sub: "Certification" },
 ];
 
 /* Adds the "in" class to .reveal elements when they scroll into view */
@@ -133,35 +120,6 @@ function AboutMe() {
           </div>
         </div>
 
-        {/* ===== ACHIEVEMENTS ===== */}
-        <div className="am-block">
-          <h3 className="am-subheading reveal">
-            <span>~/</span>Achievements
-          </h3>
-          <div className="am-achievements">
-            {achievements.map(({ icon, title, sub }, i) => (
-              <div className="am-achievement reveal" style={{ "--d": `${i * 0.07}s` }} key={title}>
-                <span className="am-achievement-icon">{React.createElement(icon)}</span>
-                <h4>{title}</h4>
-                {sub && <p>{sub}</p>}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ===== PHILOSOPHY ===== */}
-        <div className="am-block">
-          <figure className="am-quote reveal">
-            <FaQuoteLeft className="am-quote-mark" />
-            <span className="am-quote-label">Personal Philosophy</span>
-            <blockquote>
-              Learning never stops. Every line of code, every challenge, and
-              every project brings me one step closer to becoming a better
-              developer.
-            </blockquote>
-            <figcaption>— Yogyashri Patil</figcaption>
-          </figure>
-        </div>
       </div>
     </section>
   );

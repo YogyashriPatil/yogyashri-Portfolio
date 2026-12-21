@@ -3,39 +3,39 @@ import { FaSchool, FaLaptopCode, FaGraduationCap } from "react-icons/fa";
 import useReveal from "../hooks/useReveal";
 import "../styles/Pages.css";
 
-/* Cycle-wise education, oldest -> latest.
+/* Cycle-wise education, latest -> oldest (B.Tech to SSC).
    Items alternate left / right automatically (zigzag).
    Replace the placeholder values with your real details. */
 const cycles = [
   {
     cycle: "Cycle 01",
-    icon: FaSchool,
-    title: "Secondary School (SSC)",
-    place: "Your School Name, Dhule",
-    year: "20XX – 20XX",
-    score: "XX%",
-    note: "Where the foundation was built – mathematics, logic and first curiosity about computers.",
-    tag: "COMPLETED",
+    icon: FaGraduationCap,
+    title: "B.Tech in Computer Engineering",
+    place: "SVKM's Institute of Technology, Dhule",
+    year: "2024 – Present",
+    score: "7.9 CGPA",
+    note: "Full stack, Java, AI/ML and cloud – learning by building real projects.",
+    tag: "CURRENT",
   },
   {
     cycle: "Cycle 02",
     icon: FaLaptopCode,
     title: "Diploma in Computer Engineering",
     place: "Nikam Institute of Technology, Gondur",
-    year: "20XX – 20XX",
-    score: "XX%",
+    year: "2021 – 2024",
+    score: "90%",
     note: "First hands-on programming, databases and web development.",
     tag: "COMPLETED",
   },
   {
     cycle: "Cycle 03",
-    icon: FaGraduationCap,
-    title: "B.Tech in Computer Engineering",
-    place: "SVKM's Institute of Technology, Dhule",
-    year: "20XX – Present",
-    score: "X.XX CGPA",
-    note: "Full stack, Java, AI/ML and cloud – learning by building real projects.",
-    tag: "CURRENT",
+    icon: FaSchool,
+    title: "Secondary School (SSC)",
+    place: "Your School Name, Dhule",
+    year: "2021",
+    score: "94%",
+    note: "Where the foundation was built – mathematics, logic and first curiosity about computers.",
+    tag: "COMPLETED",
   },
 ];
 
