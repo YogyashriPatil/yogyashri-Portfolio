@@ -1,65 +1,62 @@
-
-/* =====================================
-   SKILLS SECTION - LINUX THEME
-===================================== */
-
+/* ===== SKILLS SECTION (Black & Orange Theme) ===== */
 .skills-section {
-  background: #0d0d0d;
-  padding: 110px 0;
-  position: relative;
-  overflow: hidden;
+  min-height: 100vh;
+  width: 100%;
+  background: #0a0a0a;
+  color: #f5f5f5;
+  padding: 48px 32px 64px;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  box-sizing: border-box;
 }
 
 .skills-container {
-  width: 90%;
-  max-width: 1200px;
-  margin: auto;
+  max-width: 1080px;
+  margin: 0 auto;
 }
 
-/* HEADING */
-
+/* ===== HEADING ===== */
 .skills-heading {
-  margin-bottom: 40px;
+  margin-bottom: 24px;
 }
 
 .skills-command {
   display: inline-block;
-  color: #ff8a24;
-  font-family: 'Fira Code', monospace;
-  font-size: 12px;
-  margin-bottom: 18px;
+  font-size: 0.85rem;
+  color: #ff7a00;
+  margin-bottom: 10px;
+  letter-spacing: 0.3px;
 }
 
 .skills-heading h2 {
-  font-size: clamp(35px, 5vw, 52px);
-  color: #fff;
-  font-weight: 800;
-  letter-spacing: -2px;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 10px;
+  line-height: 1.15;
 }
 
 .skills-heading h2 span {
-  color: #ff8a24;
+  color: #ff7a00;
 }
 
 .skills-heading p {
-  color: #888;
-  font-size: 14px;
-  margin-top: 10px;
+  color: #a3a3a3;
+  font-size: 0.95rem;
+  margin: 0;
 }
 
-/* TERMINAL BAR */
-
+/* ===== TERMINAL BAR ===== */
 .skills-terminal-bar {
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding: 14px 18px;
-  background: #191919;
-  border: 1px solid #303030;
-  border-radius: 7px 7px 0 0;
-  color: #999;
-  font-family: 'Fira Code', monospace;
-  font-size: 11px;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #141414;
+  border: 1px solid #262626;
+  border-radius: 10px 10px 0 0;
+  font-size: 0.82rem;
+  color: #a3a3a3;
 }
 
 .skills-terminal-dots {
@@ -68,214 +65,313 @@
 }
 
 .skills-terminal-dots span {
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: #ff5f57;
+  background: #333333;
 }
 
-.skills-terminal-dots span:nth-child(2) {
-  background: #febc2e;
-}
-
-.skills-terminal-dots span:nth-child(3) {
-  background: #28c840;
-}
+.skills-terminal-dots span:nth-child(1) { background: #ff5f56; }
+.skills-terminal-dots span:nth-child(2) { background: #ffbd2e; }
+.skills-terminal-dots span:nth-child(3) { background: #27c93f; }
 
 .skills-terminal-status {
-  margin-left: auto;
-  color: #ff8a24;
-  font-size: 9px;
+  color: #ff7a00;
+  font-weight: 600;
+  letter-spacing: 0.5px;
 }
 
-/* FILTERS */
-
+/* ===== FILTER BUTTONS ===== */
 .skills-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  padding: 20px;
-  background: #121212;
-  border-left: 1px solid #303030;
-  border-right: 1px solid #303030;
+  padding: 14px 16px;
+  background: #111111;
+  border-left: 1px solid #262626;
+  border-right: 1px solid #262626;
+  border-bottom: 1px solid #262626;
+  border-radius: 0 0 10px 10px;
+  margin-bottom: 24px;
 }
 
 .skill-filter {
-  padding: 9px 15px;
-  background: #1c1c1c;
-  border: 1px solid #333;
-  border-radius: 5px;
-  color: #999;
-  font-family: 'Fira Code', monospace;
-  font-size: 10px;
-  transition: all 0.3s ease;
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid #2e2e2e;
+  background: #1a1a1a;
+  color: #d4d4d4;
+  font-family: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .skill-filter:hover {
-  color: #ff8a24;
-  border-color: #ff8a24;
+  border-color: #ff7a00;
+  color: #ffffff;
 }
 
 .skill-filter.filter-active {
-  background: #ff8a24;
-  border-color: #ff8a24;
-  color: #090909;
+  background: #ff7a00;
+  border-color: #ff7a00;
+  color: #0a0a0a;
   font-weight: 700;
+  box-shadow: 0 0 14px rgba(255, 122, 0, 0.35);
 }
 
-/* SKILL GRID */
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  padding: 20px;
-  background: #121212;
-  border: 1px solid #303030;
-  border-top: none;
-  border-radius: 0 0 7px 7px;
+/* ===== INTERACTIVE EARTH GLOBE ===== */
+.earth-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0 16px;
 }
 
-.skill-card {
+.earth-stage {
   position: relative;
-  min-height: 165px;
-  padding: 20px;
-  background: #191919;
-  border: 1px solid #303030;
-  border-radius: 7px;
-  transition: all 0.3s ease;
-  animation: fadeIn 0.5s ease both;
+  width: 480px;
+  height: 480px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
 }
 
-.skill-card:hover {
-  transform: translateY(-7px);
-  border-color: #ff8a24;
-  background: #201911;
-  box-shadow: 0 8px 25px #ff8a2410;
+.earth-stage:active {
+  cursor: grabbing;
+}
+
+/* Glowing Black & Orange Earth Core */
+.earth-core {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 30%,
+    rgba(255, 122, 0, 0.28) 0%,
+    rgba(24, 16, 10, 0.94) 55%,
+    rgba(5, 5, 5, 0.99) 100%
+  );
+  border: 1px solid rgba(255, 122, 0, 0.45);
+  box-shadow:
+    0 0 65px rgba(255, 122, 0, 0.22),
+    inset -28px -28px 60px rgba(0, 0, 0, 0.85),
+    inset 14px 14px 40px rgba(255, 122, 0, 0.16);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Latitude / longitude grid */
+.earth-grid {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 122, 0, 0.18) 0px,
+      rgba(255, 122, 0, 0.18) 1px,
+      transparent 1px,
+      transparent 32px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 122, 0, 0.15) 0px,
+      rgba(255, 122, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 32px
+    );
+  opacity: 0.7;
+  animation: earth-spin-grid 18s linear infinite;
+}
+
+.earth-atmosphere {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 70% 75%,
+    transparent 55%,
+    rgba(255, 122, 0, 0.22) 100%
+  );
+}
+
+@keyframes earth-spin-grid {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 0 0, 128px 0;
+  }
+}
+
+/* Orbiting Skill Nodes */
+.earth-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 122, 0, 0.35);
+  background: rgba(18, 18, 18, 0.88);
+  backdrop-filter: blur(8px);
+  color: #f5f5f5;
+  font-size: 0.78rem;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.earth-node:hover,
+.earth-node-active {
+  border-color: #ff7a00;
+  background: rgba(255, 122, 0, 0.22);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(255, 122, 0, 0.5);
+}
+
+.earth-node-icon {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.earth-node-label {
+  font-weight: 500;
+}
+
+/* Selected Skill Info Panel */
+.earth-info-panel {
+  min-height: 92px;
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.earth-info-card {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 122, 0, 0.45);
+  background: #141414;
+  box-shadow: 0 0 24px rgba(255, 122, 0, 0.12);
 }
 
 .skill-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 8px;
 }
 
 .skill-icon {
-  color: #ff8a24;
-  font-size: 27px;
-  font-weight: 700;
-  font-family: 'Fira Code', monospace;
+  font-size: 1.4rem;
 }
 
 .skill-extension {
-  color: #555;
-  font-family: 'Fira Code', monospace;
-  font-size: 10px;
+  font-size: 0.75rem;
+  color: #ff7a00;
 }
 
-.skill-card h3 {
-  color: #eee;
-  font-size: 15px;
-  margin-top: 18px;
-  font-weight: 600;
+.earth-info-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  color: #ffffff;
 }
 
-.skill-card p {
-  color: #888;
-  font-size: 11px;
-  margin-top: 5px;
+.earth-info-card p {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  color: #a3a3a3;
 }
 
 .skill-card-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 15px;
-  padding-top: 12px;
-  border-top: 1px solid #303030;
-}
-
-.skill-card-bottom span:first-child {
-  color: #ffad5c;
-  font-family: 'Fira Code', monospace;
-  font-size: 9px;
+  font-size: 0.78rem;
+  color: #d4d4d4;
+  border-top: 1px solid #262626;
+  padding-top: 8px;
 }
 
 .skill-arrow {
-  color: #ff8a24;
-  font-size: 15px;
-  transition: transform 0.3s ease;
+  color: #ff7a00;
 }
 
-.skill-card:hover .skill-arrow {
-  transform: translate(3px, -3px);
+.earth-info-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: #a3a3a3;
+  text-align: center;
 }
 
-/* FOOTER */
+.earth-hint-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff7a00;
+  box-shadow: 0 0 10px #ff7a00;
+}
 
+/* ===== FOOTER ===== */
 .skills-footer {
-  margin-top: 22px;
-  font-family: 'Fira Code', monospace;
-  font-size: 11px;
-  color: #777;
+  margin-top: 24px;
+  padding: 12px 16px;
+  background: #141414;
+  border: 1px solid #262626;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: #d4d4d4;
 }
 
 .skills-prompt {
-  color: #ff8a24;
+  color: #ff7a00;
 }
 
 .skills-cursor {
-  color: #ff8a24;
-  animation: blink 1s infinite;
+  color: #ff7a00;
+  animation: skills-blink 1s step-end infinite;
 }
 
-/* RESPONSIVE */
-
-@media (max-width: 1000px) {
-  .skills-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 700px) {
-  .skills-grid {
-    grid-template-columns: repeat(2, 1fr);
-    padding: 12px;
-    gap: 10px;
-  }
-
-  .skills-filters {
-    gap: 7px;
-    padding: 12px;
-  }
-
-  .skill-filter {
-    padding: 8px 10px;
-    font-size: 9px;
+@keyframes skills-blink {
+  50% {
+    opacity: 0;
   }
 }
 
-@media (max-width: 450px) {
-  .skills-container {
-    width: 92%;
+/* ===== MOBILE ===== */
+@media (max-width: 520px) {
+  .skills-section {
+    padding: 32px 16px 48px;
   }
 
-  .skills-grid {
-    grid-template-columns: 1fr 1fr;
+  .earth-stage {
+    width: 320px;
+    height: 320px;
   }
 
-  .skill-card {
-    padding: 14px;
-    min-height: 150px;
+  .earth-core {
+    width: 230px;
+    height: 230px;
   }
 
-  .skill-card h3 {
-    font-size: 13px;
-  }
-
-  .skills-terminal-bar {
-    gap: 8px;
-    padding: 12px;
-    font-size: 9px;
+  .earth-node {
+    padding: 4px 8px;
+    font-size: 0.7rem;
   }
 }

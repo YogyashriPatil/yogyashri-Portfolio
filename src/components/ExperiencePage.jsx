@@ -3,20 +3,20 @@ import { FaBriefcase, FaRocket, FaLaptopCode, FaFlagCheckered } from "react-icon
 import useReveal from "../hooks/useReveal";
 import "../styles/Pages.css";
 
-/* Roadmap order: first step -> current step (last item = where I am now).
+/* Roadmap order: latest step (top) -> first step (bottom).
    Reorder the items if the timeline should be different. */
 const experience = [
   {
-    icon: FaBriefcase,
-    role: "Full Stack Developer Intern",
-    company: "Arcelor Pvt. Ltd., Nashik",
+    icon: FaLaptopCode,
+    role: "Software Developer Intern",
+    company: "Nationin",
     type: "Internship",
+    current: true,
     points: [
-      "Worked on web development and frontend-related tasks.",
-      "Gained practical experience in application development.",
-      "Received the Excellent Intern Award.",
+      "Currently working as a Software Developer Intern.",
+      "Building real-world software alongside the development team.",
     ],
-    stack: ["Web Development", "Frontend"],
+    stack: ["Software Development"],
   },
   {
     icon: FaRocket,
@@ -30,16 +30,16 @@ const experience = [
     stack: ["AI/ML", "Web Development"],
   },
   {
-    icon: FaLaptopCode,
-    role: "Software Developer Intern",
-    company: "Nationin",
+    icon: FaBriefcase,
+    role: "Full Stack Developer Intern",
+    company: "Arcelor Pvt. Ltd., Nashik",
     type: "Internship",
-    current: true,
     points: [
-      "Currently working as a Software Developer Intern.",
-      "Building real-world software alongside the development team.",
+      "Worked on web development and frontend-related tasks.",
+      "Gained practical experience in application development.",
+      "Received the Excellent Intern Award.",
     ],
-    stack: ["Software Development"],
+    stack: ["Web Development", "Frontend"],
   },
 ];
 
@@ -61,9 +61,11 @@ function ExperiencePage() {
         </header>
 
         <ol className="rm">
-          <li className="rm-start reveal">
-            <span className="rm-start-dot" />
-            <span className="rm-start-label">START</span>
+          <li className="rm-end reveal">
+            <span className="rm-end-icon">
+              <FaFlagCheckered />
+            </span>
+            <span className="rm-start-label">NEXT: THE JOURNEY CONTINUES</span>
           </li>
 
           {experience.map((e, i) => (
@@ -97,11 +99,9 @@ function ExperiencePage() {
             </li>
           ))}
 
-          <li className="rm-end reveal">
-            <span className="rm-end-icon">
-              <FaFlagCheckered />
-            </span>
-            <span className="rm-start-label">NEXT: THE JOURNEY CONTINUES</span>
+          <li className="rm-start reveal">
+            <span className="rm-start-dot" />
+            <span className="rm-start-label">START</span>
           </li>
         </ol>
       </div>
