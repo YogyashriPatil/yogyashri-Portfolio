@@ -63,8 +63,8 @@ function getSpherePoints(count) {
 
 function Skills() {
   const [activeCategory, setActiveCategory] = useState("All");
-  const [selectedSkill, setSelectedSkill] = useState(null);
-  const [rotation, setRotation] = useState({ x: 0.25, y: 0 });
+  const [selectedSkill, setSelectedSkill] = useState(skills[0]);
+  const [rotation, setRotation] = useState({ x: 0.2, y: 0 });
   const isDraggingRef = useRef(false);
   const lastPosRef = useRef({ x: 0, y: 0 });
   const velocityRef = useRef({ x: 0, y: 0.004 });
@@ -84,7 +84,6 @@ function Skills() {
           x: prev.x + velocityRef.current.x,
           y: prev.y + velocityRef.current.y,
         }));
-        // Gently decay drag momentum back to steady auto-rotation
         velocityRef.current.x *= 0.95;
         velocityRef.current.y += (0.004 - velocityRef.current.y) * 0.04;
       }
@@ -119,7 +118,7 @@ function Skills() {
     isDraggingRef.current = false;
   };
 
-  const globeRadius = 175;
+  const globeRadius = 155;
   const cosX = Math.cos(rotation.x);
   const sinX = Math.sin(rotation.x);
   const cosY = Math.cos(rotation.y);
@@ -134,107 +133,94 @@ function Skills() {
           <span className="skills-command">
             yogyashri@portfolio:~$ ls ~/skills
           </span>
-
           <h2>
             Technical <span>Skills.</span>
           </h2>
-
           <p>
             Technologies and tools I use to turn ideas into applications.
           </p>
         </div>
 
-        {/* TERMINAL INFO */}
+        {/* TERMINAL INFO BAR */}
         <div className="skills-terminal-bar">
           <div className="skills-terminal-dots">
             <span></span>
             <span></span>
             <span></span>
           </div>
-
           <span>~/portfolio/technical-skills</span>
-
           <span className="skills-terminal-status">
             {filteredSkills.length} ITEMS
           </span>
         </div>
 
-        {/* FILTER BUTTONS */}
-        <div className="skills-filters">
-          {skillCategories.map((category) => (
-            <button
-              key={category}
-              className={`skill-filter ${
-                activeCategory === category ? "filter-active" : ""
-              }`}
-              onClick={() => {
-                setActiveCategory(category);
-                setSelectedSkill(null);
-              }}
-            >
-              {category === "All" ? "ls -all" : category}
-            </button>
-          ))}
-        </div>
+        {/* MAIN 2-COLUMN LAYOUT: CENTER GLOBE + RIGHT TABS PANEL */}
+        <div className="skills-main-layout">
 
-        {/* INTERACTIVE EARTH GLOBE */}
-        <div className="earth-wrapper">
-          <div
-            className="earth-stage"
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerUp}
-          >
-            {/* Glowing Earth Core */}
-            <div className="earth-core">
-              <div className="earth-grid" />
-              <div className="earth-atmosphere" />
+          {/* CENTER: MOVABLE 4D EARTH */}
+          <div className="earth-column">
+            <div
+              className="earth-stage"
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerUp}
+            >
+              <div className="earth-core">
+                <div className="earth-grid" />
+                <div className="earth-ring earth-ring-1" />
+                <div className="earth-ring earth-ring-2" />
+                <div className="earth-atmosphere" />
+              </div>
+
+              {filteredSkills.map((skill, index) => {
+                const p = spherePoints[index];
+                const x1 = p.x * cosY - p.z * sinY;
+                const z1 = p.x * sinY + p.z * cosY;
+                const y2 = p.y * cosX - z1 * sinX;
+                const z2 = p.y * sinX + z1 * cosX;
+
+                const scale = (z2 + 2.2) / 3.2;
+                const opacity = Math.max(0.28, (z2 + 1.4) / 2.4);
+                const x = x1 * globeRadius;
+                const y = y2 * globeRadius;
+                const isSelected = selectedSkill?.name === skill.name;
+
+                return (
+                  <button
+                    key={skill.name}
+                    type="button"
+                    className={`earth-node ${isSelected ? "earth-node-active" : ""}`}
+                    style={{
+                      transform: `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) scale(${
+                        isSelected ? scale * 1.18 : scale
+                      })`,
+                      opacity: isSelected ? 1 : opacity,
+                      zIndex: isSelected ? 100 : Math.round((z2 + 1) * 50),
+                    }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedSkill(skill);
+                    }}
+                    title={`${skill.name} - ${skill.description}`}
+                  >
+                    <span className="earth-node-icon">{skill.icon}</span>
+                    <span className="earth-node-label">{skill.name}</span>
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Orbiting Skill Icons */}
-            {filteredSkills.map((skill, index) => {
-              const p = spherePoints[index];
-              // Rotate around Y axis
-              const x1 = p.x * cosY - p.z * sinY;
-              const z1 = p.x * sinY + p.z * cosY;
-              // Rotate around X axis
-              const y2 = p.y * cosX - z1 * sinX;
-              const z2 = p.y * sinX + z1 * cosX;
-
-              const scale = (z2 + 2.2) / 3.2; // perspective depth
-              const opacity = Math.max(0.25, (z2 + 1.4) / 2.4);
-              const x = x1 * globeRadius;
-              const y = y2 * globeRadius;
-              const isSelected = selectedSkill?.name === skill.name;
-
-              return (
-                <button
-                  key={skill.name}
-                  type="button"
-                  className={`earth-node ${isSelected ? "earth-node-active" : ""}`}
-                  style={{
-                    transform: `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) scale(${isSelected ? scale * 1.2 : scale})`,
-                    opacity: isSelected ? 1 : opacity,
-                    zIndex: isSelected ? 100 : Math.round((z2 + 1) * 50),
-                  }}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setSelectedSkill(skill);
-                  }}
-                  title={`${skill.name} - ${skill.description}`}
-                >
-                  <span className="earth-node-icon">{skill.icon}</span>
-                  <span className="earth-node-label">{skill.name}</span>
-                </button>
-              );
-            })}
+            <div className="earth-info-hint">
+              <span className="earth-hint-dot" />
+              Drag the globe with your mouse to rotate
+            </div>
           </div>
 
-          {/* Info Card for Selected Skill */}
-          <div className="earth-info-panel">
-            {selectedSkill ? (
-              <div className="earth-info-card">
+          {/* RIGHT: SELECTED SKILL CARD + CATEGORY TABS */}
+          <aside className="skills-side-panel">
+            {selectedSkill && (
+              <div className="side-active-card">
                 <div className="skill-card-top">
                   <span className="skill-icon">{selectedSkill.icon}</span>
                   <span className="skill-extension">.dev</span>
@@ -246,13 +232,36 @@ function Skills() {
                   <span className="skill-arrow">↗</span>
                 </div>
               </div>
-            ) : (
-              <div className="earth-info-hint">
-                <span className="earth-hint-dot" />
-                Drag the globe to rotate · Click any skill icon for details
-              </div>
             )}
-          </div>
+
+            <div className="side-list-header">
+              <span>CATEGORIES</span>
+              <span>{skillCategories.length}</span>
+            </div>
+
+            <div className="side-filters">
+              {skillCategories.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  className={`skill-filter ${
+                    activeCategory === category ? "filter-active" : ""
+                  }`}
+                  onClick={() => {
+                    setActiveCategory(category);
+                    const nextList =
+                      category === "All"
+                        ? skills
+                        : skills.filter((s) => s.category === category);
+                    setSelectedSkill(nextList[0] || null);
+                  }}
+                >
+                  {category === "All" ? "ls -all" : category}
+                </button>
+              ))}
+            </div>
+          </aside>
+
         </div>
 
         {/* TERMINAL FOOTER */}
